@@ -22,6 +22,7 @@ import useModalStore from "../../store/modalStore";
 
 // utils
 import { toastify } from '../../utils/toastify';
+import {formatDateTime} from "../../utils/formatters";
 
 const productSchema = z.object({
     name: z.string().trim().min(3, "Product name must contain at least 3 characters"),
@@ -53,14 +54,6 @@ const productSchema = z.object({
     message: "Original price must be greater than or equal to the selling price",
     path: ["originalPrice"],
 });
-
-const formatDateTime = (date) => {
-    if (!date) return "";
-    const parsedDate = new Date(date);
-    if (Number.isNaN(parsedDate.getTime())) return "";
-    const localDate = new Date(parsedDate.getTime() - parsedDate.getTimezoneOffset() * 60000);
-    return localDate.toISOString().slice(0, 16);
-};
 
 const ProductForm = ({ product = null, formId, categories = [], mode = "add" }) => {
 
